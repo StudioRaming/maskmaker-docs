@@ -7,60 +7,48 @@ slug: /
 
 # Mask Maker
 
-**An editor tool that makes avatar texture masks inside Unity.** From 2.0, the work screen is split into two modes: **Guided** and **Expert**.
+**An all-in-one Unity Editor tool for authoring avatar hair and outfit texture masks right inside Unity.** In 2.1.1, a unified window brings together 7 creation tabs on the left and a docked **2D Studio Canvas** on the right: select targets with `Load`, edit live in `Edit mode ON`, and connect baked masks to shader slots with `Save` and `Apply to Mat`.
 
-:::info[Buyers of 1.x update for free]
-Import the new `.unitypackage` over the existing `Assets/StudioRaming/MaskMaker` folder. Masks you saved in 1.x keep working. → [Update from 1.x](/getting-started/installation#update-from-1x)
+:::info[Free update for 1.x and 2.0 buyers]
+BOOTH 1.x and 2.0 buyers can claim an Atelier license at no extra cost under **My Page > My Licenses** on Atelier and install 2.1.1 via **Atelier Manager**. -> [Installation & upgrading](/getting-started/installation#update-from-1x)
 :::
 
-A mask is a grayscale image that many shader features read as input. It decides where a gloss goes, where another color is painted over, and where an outline gets thinner. Mask Maker lets you paint directly on the model in Scene view, or choose a method to make a mask, and then output it on the spot.
+![Mask Maker 2.1.1 workspace with Scene view live preview and right-hand 2D Studio Canvas](/img/screenshots/mm-211-01-hero.png)
 
-Open it from the menu **StudioRaming → Mask Maker**.
+## The 7 Tabs
 
-<!-- SCREENSHOT: Full Mask Maker window — Guided mode, open mask list, language selector at top right -->
+The left rail houses **5 mask creation tabs** and **2 mesh/packing tools**, plus the bottom utility toggles (`UV Canvas`, `Presets`, `Guide`).
 
-## What is included
-
-There are five ways to make a mask. You can use one method alone or combine several.
-
-| Method | What it makes | Typical use |
+| Tab | What it builds | Typical use |
 |---|---|---|
-| [Paint](/tabs/paint) | A mask painted with a brush directly on the mesh in Scene view | Shapes that are hard to generate automatically |
-| [Image](/tabs/image) | A chosen Texture2D used as the mask content | Reusing a picture made elsewhere |
-| [Gradient](/tabs/gradient) | A grayscale mask whose value changes with direction or height | Effects that depend on position |
-| [Bridge](/tabs/bridge-mask) | A grayscale mask from hair strands you selected | Effects on only part of the hair |
-| [MatCap Gloss](/tabs/matcap-gloss) | A grayscale mask baked from a MatCap highlight | Gloss and highlight placement |
+| [MatCap Gloss](/tabs/matcap-gloss) | Highlights baked from 5 studio presets or a MatCap texture | Angel rings, rim gloss, targeted specular areas |
+| [Gradient](/tabs/gradient) | Directional mask controlled by Scene handles and stop bar | Hair-tip fades and outfit hem gradients |
+| [Bridge Mask](/tabs/bridge-mask) | Strand-level mask by ratio, thickness, seed, or direct clicks | Highlight hair strands and selective accents |
+| [Free Mask](/tabs/paint) | Strand isolation plus 2D/3D paint brush mask | Freehand painting/erasing and custom regions |
+| [AO Map](/tabs/ao-map) | 3D surface ambient occlusion and cavity mask | Mesh crevice shading with optional normal bumps |
+| [Slot Split](/tabs/slot-split) | New mesh with chosen strands split into another material slot | Separating submeshes for different shader settings |
+| [Combiner](/tabs/combiner) | Packs multiple masks into one RGBA texture and rebinds slots | Lowering texture count on NiloToon, Poiyomi, and lilToon |
 
-Mask Maker no longer makes color grading (color grading layers, curves, gradient maps, artistic adjustments). Do color grading in MingPainter.
+## Workflow in 2.1.1
 
-## Combining methods
+- **Single window with automatic 2D split**: Widening the window to `720px` or more splits the **2D Studio Canvas** on the right with `Result`, `Mask`, `Selection`, and `Wire` modes synced via `Scene link`.
+- **Non-destructive Edit mode**: `Edit mode ON` previews edits live in the Scene view without altering original materials or texture files. Switch to `Edit mode OFF` at any time for normal Scene manipulation.
+- **One-click slot apply & compare**: After `Save`, choose `As a mask` or `As the texture`, pick the `Slot:`, press `Apply to Mat`, and inspect `Before/After` or revert with `Ctrl+Z`.
 
-If you add a method to a mask that already has content, the default is **Limit area**. For example, you can keep a gradient or MatCap gloss only inside the strands chosen with Bridge. **Add white areas** and **Use only this** are also available.
-→ [Layers and mask output](/concepts/layer-stack)
-
-## How you work
-
-- **Scene view is the work area.** Basic interaction happens in Scene view.
-- **You move between masks.** Edit several masks on one material and return to each. Each mask keeps its pixels and layers.
-- **Output happens in one place.** Use **Save and apply → Mask Output** to set the size and UV edge bleed, then save. An editable layer document is saved with it.
-- **You can switch the view.** Use **Mask only · Applied result · Original** to change the preview.
-
-## Supported environments
+## Requirements
 
 | Item | Value |
 |---|---|
-| Unity | 2019.4 to Unity 6 (6000.0, 6000.3 LTS) |
-| Render pipeline | Built-in RP · URP |
-| Language | 한국어 · English · 日本語 (switch at top right of the window) |
-| Install location | One folder: `Assets/StudioRaming/MaskMaker` |
+| Unity | 2019.4 ~ Unity 6 (6000.0, 6000.3 LTS) |
+| Render Pipeline | Built-in RP · URP |
+| Languages | Korean · English · Japanese (switch at top right) |
+| Install folder | `Assets/StudioRaming/MaskMaker` (via Atelier Manager) |
 
-
-The shader connection table covers lilToon, Poiyomi, MingToon and NiloToon. You can still make masks for other shaders and plug them in by hand.
+Auto slot assignment supports lilToon, Poiyomi, MingToon, and NiloToon; for any other shader, assign the saved PNG directly in the Inspector.
 
 ## Where to start
 
-- What a mask is → [What is a mask texture](/concepts/what-is-a-mask)
-- Install and make your first mask → [Installation](/getting-started/installation) · [Make your first mask](/getting-started/first-mask)
-- Combine methods and output → [Layers and mask output](/concepts/layer-stack)
-- Plug in a mask you already made → [Shader connections](/shaders/liltoon)
-- The mask does not work → [Troubleshooting](/troubleshooting)
+- Installing and linking BOOTH licenses -> [Installation](/getting-started/installation) · [First Mask](/getting-started/first-mask)
+- Mask basics and export flow -> [What is a mask](/concepts/what-is-a-mask) · [Workspace & Mask Output](/concepts/layer-stack)
+- Shader setup -> [lilToon](/shaders/liltoon) · [Poiyomi](/shaders/poiyomi) · [MingToon](/shaders/mingtoon) · [NiloToon](/shaders/nilotoon)
+- When something looks wrong -> [Troubleshooting](/troubleshooting)

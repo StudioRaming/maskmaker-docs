@@ -39,7 +39,7 @@ These are the remaining slots Mask Maker shows as output targets on a Poiyomi ma
 
 ## Plugging in the mask
 
-1. Output the mask with **Save and apply → Mask Output**.
+1. Click `Save` to bake the PNG, keep `As a mask` active, choose the target in `Slot:`, and press `Apply to Mat`.
 2. Select the texture, turn off **sRGB (Color Texture)** in the Inspector, and click **Apply**.
 3. Drag the texture onto the matching slot in the material Inspector.
 4. Set the **channel** next to the slot to the channel that really holds the mask data. If you did not pack with the Combiner, that is usually **R**.

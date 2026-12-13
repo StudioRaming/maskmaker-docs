@@ -24,7 +24,9 @@ const GLOSSARY = {
 
   // 탭
   '맷캡 광택': '/tabs/matcap-gloss',
-  'AO(캐비티)': '/tabs/matcap-gloss',
+  'MatCap 광택': '/tabs/matcap-gloss',
+  'AO(캐비티)': '/tabs/ao-map',
+  'AO 맵': '/tabs/ao-map',
   '그라데이션 탭': '/tabs/gradient',
   '기준 본': '/tabs/gradient',
   '브릿지 마스크': '/tabs/bridge-mask',
@@ -33,8 +35,9 @@ const GLOSSARY = {
   '슬롯 분리': '/tabs/slot-split',
   '컴바이너': '/tabs/combiner',
   '셰이더 프로파일': '/tabs/combiner',
+  '자유 마스크': '/tabs/paint',
   '페인트 탭': '/tabs/paint',
-  '스텐실 텍스처링': '/tabs/paint',
+  '2D 스튜디오 캔버스': '/getting-started/first-mask',
   '머티리얼 슬롯 피커': '/getting-started/first-mask',
 
   // 레퍼런스

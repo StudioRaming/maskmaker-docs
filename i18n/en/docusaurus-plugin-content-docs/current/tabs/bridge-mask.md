@@ -1,79 +1,42 @@
 ---
 id: bridge-mask
-title: Bridge
+title: Bridge Mask
 sidebar_position: 4
 ---
 
-# Bridge
+# Bridge Mask
 
-**After reading this page, you will know** how to pick hair strands, at random or by clicking, and make a grayscale mask from them.
+**Read this page** to generate hair-strand highlight (bridge) masks by strand ratio, seed, or direct clicking in the Scene view and **2D Studio Canvas**.
 
-**What it makes:** A grayscale mask that is white only on the hair strands you picked
+**Output:** Strand-selective mask isolating chosen hair strands.
+
+![Bridge Mask tab showing 34 of 56 hair strands highlighted in Scene view and 2D Studio Canvas](/img/screenshots/mm-211-01-hero.png)
 
 ## Steps
 
-1. Pick the hair model and click **Use current selection**.
-2. In the right panel, pick a mask or open an empty slot, and choose **Bridge** as the method.
-3. Pick strands in **Random strands** mode, or click them in the Scene view in **Manual pick** mode.
-4. Check the result with **Applied result**.
-5. Save from **Save and apply → Mask Output**.
+1. Select a hair mesh in the Hierarchy and click `Load` (`Edit mode ON`).
+2. Open the third tab on the left rail: `Bridge Mask`.
+3. Pick strands using `Strand Ratio (%)`, `Strand Thickness (face %)`, and `Randomize` seed, or click individual strands in the Scene view / **2D Studio Canvas** under `Strand` mode.
+4. Optionally enable `Gradient`, `Edge Fade`, and `Post-Process`.
+5. Click `Save` and wire the slot with `Apply to Mat`.
 
-If **Read/Write Enabled** is off on the mesh, Bridge asks whether it may turn it on. If you allow it, it turns it on.
+## Key settings
 
-## Random strands settings
-
-| Item | Meaning |
+| Setting | Description |
 |---|---|
-| **Strand Ratio (%)** | The share of all strands to pick at random. It sets the bridge density |
-| **Thickness (%)** | The share of faces used inside each strand. Lower it to keep only the center line |
-| **Size filter (%)** | Only the N% smallest strands by surface area count as candidates. Lower it to leave out large sheets |
-| **Front Only** | Leaves out strands at the back of the mesh (by Z) |
-| **Seed** / **Random seed** | The same seed always gives the same result. **Recent seeds** brings back an earlier seed |
-| **Expand** | Do not add / Nearby strands (5 mm) / Shared vertices. Adds the strands next to the picked ones |
-| **Scope** | Selected area or whole mesh |
-| **Blur** | Softens the face edges with a Gaussian blur. 0 is off. 1 to 3 is recommended |
-| **Edge fade** | Fades the edges out gradually (fade pixels and fade curve) |
-| **Tint (preview)** | A color drawn over the preview only. The saved mask is always grayscale |
+| `Strand Ratio (%)` | Percentage of hair strands randomly selected |
+| `Strand Thickness (face %)` | Keeps only the central strip of each strand when lowered |
+| `Seed` / Randomize | Deterministic strand selection for a given seed |
+| `Tint (preview)` | Changes only the Scene view overlay color |
+| `Filters & Advanced` | `Size Filter (smallest N% only)`, `Front Strands Only`, `Skip Strand Selection (whole area)` |
+| `Gradient` / `Edge Fade` | Adds directional fade or soft border falloff along each strand |
 
-**Invert selection** and **Grow selection** flip the picked strands or add neighboring strands.
+## Scene view & 2D Studio Canvas sync
 
-## Picking in the Scene view
+In `Strand` mode (`1`), clicking strands in the Scene view toggles them live alongside the yellow `Selection` outlines in the docked **2D Studio Canvas**. Switch to `Brush+` / `Brush-` (`2-3`) for freehand touch-ups. -> [Free Mask & Brush](/tabs/paint)
 
-Hover over a strand to preview the result in color.
-
-| Highlight | Meaning |
-|---|---|
-| **Cyan** (`#33E5FF`) | Strand not picked yet. `Ctrl` + click adds it |
-| **Red** (`#FF4033`) | Strand already picked. `Ctrl` + click removes it |
-
-| Action | Result |
-|---|---|
-| `Ctrl` + click | Adds or removes a strand |
-| `Ctrl` + drag | Toggles the strands you drag over, like a paint brush |
-| `Ctrl+Shift` + drag | Box-selects and adds strands |
-| `Ctrl+Shift+Alt` + drag | Box-selects and removes strands |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
-
-Front and back faces, and mirrored strands that share UVs, toggle together. All the keys are on [Hotkeys](/reference/hotkeys).
-
-<!-- SCREENSHOT: Scene view with cyan and red strand highlights -->
-
-## Combining with other methods
-
-If you add a [Gradient](/tabs/gradient) or [MatCap Gloss](/tabs/matcap-gloss) to a bridge result with **Limit area**, the effect stays only inside the strands you picked.
-
-→ [Layers and mask output](/concepts/layer-stack)
-
-## Auto-assign after bake
-
-With **Auto-assign after bake** on, the saved mask is connected automatically to an assignable slot on the material. It works only with NiloToon, lilToon, and Poiyomi materials. It is off by default, and you can undo it.
-
-## Painting to refine
-
-Painting over a bridge result with [Paint](/tabs/paint) keeps only the painted part as a correction.
+See also -> [Hotkeys](/reference/hotkeys) · [Gradient](/tabs/gradient) · [MatCap Gloss](/tabs/matcap-gloss) · [Workspace & Mask Output](/concepts/layer-stack)
 
 ## Saving
 
-The output file is grayscale and is imported with sRGB off. A file saved in **Manual pick** mode ends with `_Isolation`. A file saved in **Random strands** mode ends with `_BridgeMask`.
-
-→ [sRGB and import settings](/concepts/srgb-and-import-settings)
+Baked PNGs disable `sRGB` automatically. -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)

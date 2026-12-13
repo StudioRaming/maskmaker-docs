@@ -6,32 +6,30 @@ sidebar_position: 3
 
 # Gradient
 
-**After reading this page, you will know** how to make a grayscale mask whose value changes from a start point to an end point.
+**Read this page** to author directional masks with the multi-stop bar and interactive Scene view handles.
 
-**What it makes:** A grayscale mask whose value changes from a start point to an end point.
+**Output:** Smoothly interpolated mask between start (`0%`) and end (`100%`) handles.
+
+![Gradient tab showing stop bar and Scene view Start, Move, and End handles](/img/screenshots/mm-211-03-gradient.png)
 
 ## Steps
 
-1. In the right panel, choose a mask or open an empty slot.
-2. Choose **Gradient** as the method.
-3. In the **Gradient Colors** bar, set the start point (left, 0%) and the end point (right, 100%). Use **White→Black** or **Black→White** for the direction, and **Reverse Colors** to flip the key order.
-4. Check the result with **Applied result**.
-5. Output the mask with **Save and apply → Mask Output**.
+1. Select a mesh in the Hierarchy and click `Load`.
+2. Open the second tab on the left rail: `Gradient`.
+3. Adjust key points on the top stop bar (`Color here`, `Strength here (%)`) or use presets (`White→Black`, `Black→White`, `Invert Colors`).
+4. Set axis presets (`Direction:`), drag the **Start (0%) / Move / End (100%)** handles in the Scene view (`Handles` mode), or drag across the Scene view (`Shift` snaps to 45 deg).
+5. Tune `Reset Range`, `Advanced`, and `Post-Process`, then click `Save` and `Apply to Mat`.
 
-**Reference Bone (optional)**: when you pick one, the start and end points follow that bone (pose tracking). If the bone is not found, the gradient is baked at world position.
+Click an empty spot on the stop bar to insert a key point; drag a point far up/down or press `Remove this point` to delete it.
 
-## Combine with other methods
+## Refining with islands & brush
 
-If you add a gradient to a mask that already has content, the default is **Limit area**. For example, you can keep a gradient only inside the strands chosen with [Bridge](/tabs/bridge-mask). **Add white areas** and **Use only this** are also available.
+Use mode keys (`1-5`) to switch to `Island+` / `Island-` (similar to [Bridge Mask](/tabs/bridge-mask)) or `Brush+` / `Brush-` for freehand touch-ups. -> [Free Mask & Brush](/tabs/paint)
 
-→ [Layers and mask output](/concepts/layer-stack)
+## Preview mode & output
 
-## Refine with Paint
+Changing `Preview blend` only affects Scene view compositing and never alters the baked output. -> [Workspace & Mask Output](/concepts/layer-stack)
 
-If you paint on a generated result with [Paint](/tabs/paint), only the painted part is kept as a correction. Parts you did not paint follow changes to the gradient settings.
+## Saving
 
-## Save
-
-The output file is grayscale and is imported with sRGB turned off.
-
-→ [sRGB and import settings](/concepts/srgb-and-import-settings)
+Grayscale output PNGs automatically disable `sRGB`. -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)

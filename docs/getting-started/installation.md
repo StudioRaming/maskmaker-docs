@@ -6,31 +6,27 @@ sidebar_position: 1
 
 # 설치
 
-**이 문서를 읽으면** Mask Maker 2.0을 프로젝트에 넣고, 창을 열고, 제대로 들어갔는지 확인하는 방법을 알 수 있습니다.
+**이 문서를 읽으면** Mask Maker 2.1.1을 프로젝트에 설치하고 창을 열어 정상 동작을 확인하는 방법을 알 수 있습니다.
 
 ## 절차
 
-1. 받은 `MaskMaker_v2.0.0.unitypackage`를 프로젝트에 임포트합니다 (`Assets` 메뉴 → `Import Package` → `Custom Package…`, 또는 파일을 프로젝트 창에 끌어다 놓기).
-2. 임포트 목록을 확인하고 **Import**를 누릅니다. `Assets/StudioRaming/MaskMaker` **한 폴더만** 설치됩니다.
-3. 컴파일이 끝나면 메뉴 **StudioRaming → Mask Maker** 로 창을 엽니다.
-
-
-<!-- SCREENSHOT: Unity 메뉴바 StudioRaming → Mask Maker -->
+1. Unity 프로젝트에 **Atelier Manager** 를 설치하고 구매 계정으로 로그인합니다.
+2. **Atelier Manager** 목록에서 **Mask Maker** (`2.1.1`)의 **Install / Update** 를 누릅니다. 파일은 `Assets/StudioRaming/MaskMaker` 한 폴더에만 설치됩니다.
+3. `.unitypackage` 를 직접 받아 수동 임포트(`Assets → Import Package → Custom Package…`)할 수도 있습니다.
+4. 컴파일이 끝나면 상단 메뉴 **StudioRaming → Mask Maker** 로 창을 엽니다.
 
 :::tip[임포트 목록에서 항목을 빼지 마세요]
-Mask Maker는 Editor 스크립트와 내부 리소스가 서로를 참조합니다. 일부만 임포트하면 컴파일 오류가 날 수 있습니다. 전부 넣고, 필요 없으면 폴더째로 지우세요.
+수동 임포트 시 일부 파일을 빼면 Editor 리소스 참조 오류가 날 수 있습니다. 전체 항목을 임포트하고, 필요 없어지면 `Assets/StudioRaming/MaskMaker` 폴더째로 삭제하세요.
 :::
 
 ## 설치 확인
 
 | 확인할 것 | 정상 상태 |
 |---|---|
-| 폴더 | `Assets/StudioRaming/MaskMaker/Editor` 가 존재 |
+| 폴더 | `Assets/StudioRaming/MaskMaker` 가 존재 |
 | 메뉴 | **StudioRaming → Mask Maker** 항목이 보임 |
 | 콘솔 | Mask Maker 관련 컴파일 오류 없음 |
-| 창 헤더 | 오른쪽 위에 **문서** 버튼과 언어 선택(한국어/English/日本語)이 보임. **?** 버튼은 작업줄 끝에 있음 |
-
-<!-- SCREENSHOT: 창 헤더 — 언어 드롭다운과 ? 버튼 -->
+| 창 헤더 | 오른쪽 위에 `문서` · `패치노트` · 언어 선택(`한국어` / `English` / `日本語`)이 보임 |
 
 ## 지원 환경
 
@@ -38,41 +34,33 @@ Mask Maker는 Editor 스크립트와 내부 리소스가 서로를 참조합니�
 |---|---|
 | Unity | 2019.4 ~ Unity 6 (6000.0, 6000.3 LTS) |
 | 렌더 파이프라인 | Built-in RP · URP |
-| 플랫폼 | 에디터 전용 (빌드에 아무것도 포함되지 않습니다) |
+| 플랫폼 | 에디터 전용 (빌드에 포함되지 않습니다) |
 
-Mask Maker는 **Editor 전용 도구**입니다. 만들어진 텍스처만 프로젝트에 남고, 툴 자체는 빌드에 들어가지 않습니다. 작업이 끝난 뒤 폴더를 지워도 이미 출력한 결과물은 그대로 동작합니다.
-
+Mask Maker는 **Editor 전용 도구**입니다. 구워서 저장한 텍스처와 메쉬 에셋만 프로젝트에 남고, 툴 자체는 빌드에 들어가지 않습니다.
 
 ## 언어 바꾸기
 
-창 오른쪽 위에서 한국어 / English / 日本語 를 고릅니다. 선택은 에디터에 저장되어 다음에 열 때도 유지됩니다. 다른 StudioRaming 툴과 언어 설정을 함께 씁니다.
+창 오른쪽 위 드롭다운에서 **한국어 / English / 日本語** 를 고릅니다. 선택한 언어는 EditorPrefs에 저장되어 다른 StudioRaming 툴과 함께 유지됩니다.
 
-## 1.x에서 업데이트 {#update-from-1x}
-
-
+## 1.x · 2.0에서 업데이트 {#update-from-1x}
 
 1. 작업 중인 프로젝트를 백업합니다.
-2. 새 `.unitypackage`를 기존 `Assets/StudioRaming/MaskMaker` 폴더 위에 그대로 덮어 임포트합니다.
-3. 컴파일이 끝나면 창을 열어 기존 작업이 보이는지 확인합니다.
-
-**1.x 구매자는 2.0을 무료로 업데이트할 수 있습니다.** 1.x에서 저장한 마스크는 그대로 동작하고, 작업 파일과 설정도 그대로 둡니다.
-
-덮어 임포트하면 같은 위치의 파일이 2.0 파일로 교체됩니다. 옛 파일을 따로 지울 필요는 없습니다. 다만 Mask Maker를 소스(`.cs`) 판으로 설치했던 프로젝트는 먼저 소스 판을 지우세요. DLL 판과 함께 두면 같은 클래스가 두 번 정의되어 컴파일 오류가 납니다.
-
-**편집 문서 변환:** 2.0은 레이어 편집 문서를 새 형식으로 저장합니다. 이전 형식의 문서는 처음 저장(덮어쓰기)할 때 원본을 `Library/StudioRaming/MaskMaker/DocumentBackups/`에 백업합니다. 2.0 형식의 문서는 1.x에서 열 수 없습니다.
+2. BOOTH 1.x·2.0 구매자는 아틀리에 **마이페이지 → 내 라이센스 → 다른 사이트에서 산 라이선스 받기**로 추가 비용 없이 아틀리에 라이선스를 연동합니다.
+3. 예전에 소스(`.cs`) 판 Mask Maker를 설치했던 프로젝트라면 기존 소스 폴더를 **먼저 삭제**하세요. DLL 판과 함께 두면 클래스 중복 오류가 납니다.
+4. **Atelier Manager** 에서 Mask Maker 2.1.1을 설치하면 기존 1.x·2.0에서 저장한 마스크 PNG와 머티리얼 연결은 그대로 유지됩니다.
 
 ## 데이터가 저장되는 위치
 
 | 데이터 | 위치 | 업데이트하면 |
 |---|---|---|
-| 사용자 셰이더 프로파일 (전문가 도구의 컴바이너) | `<프로젝트>/MaskMakerProfiles/*.json` | 유지 |
-| 복구 데이터와 문서 백업 | `<프로젝트>/Library/StudioRaming/MaskMaker/` | 유지 (캐시 폴더입니다) |
+| 사용자 셰이더 프로파일 (컴바이너) | `<프로젝트>/MaskMakerProfiles/*.json` | 유지 |
+| 복구 데이터 및 임시 캐시 | `<프로젝트>/Library/StudioRaming/MaskMaker/` | 유지 (캐시 폴더입니다) |
 
 → [설정과 프리셋](/reference/settings-and-presets)
 
 ## 삭제
 
-`Assets/StudioRaming/MaskMaker` 폴더를 지우면 끝입니다. 출력한 텍스처는 프로젝트의 다른 위치에 저장되어 있으므로 함께 지워지지 않습니다.
+`Assets/StudioRaming/MaskMaker` 폴더를 지우면 됩니다. 저장해 둔 마스크 텍스처와 분리된 메쉬 파일은 프로젝트 내 다른 경로에 있으므로 함께 삭제되지 않습니다.
 
 ## 다음
 

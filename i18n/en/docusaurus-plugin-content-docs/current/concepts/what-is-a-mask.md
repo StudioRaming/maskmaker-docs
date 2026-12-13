@@ -49,12 +49,12 @@ The resolution is set by **Texture Size** in the output settings. A mask only ne
 
 | Method | What it makes | Typical use |
 |---|---|---|
-| [Paint](/tabs/paint) | A grayscale mask painted with a brush | Shapes that cannot be generated automatically |
-| [Image](/tabs/image) | A chosen Texture2D | Reusing a picture made elsewhere |
+| [Free Mask & Brush](/tabs/paint) | Strand isolation and 2D/3D hand-painted mask | Shapes that cannot be generated automatically |
+| [AO Map](/tabs/ao-map) | 3D surface ambient occlusion / cavity mask | Mesh crevices and folds |
 | [Gradient](/tabs/gradient) | A grayscale mask whose value changes with direction or height | Position-based effects |
 | [Bridge](/tabs/bridge-mask) | A grayscale mask of the selected hair strands | Effects on only part of the hair |
 | [MatCap Gloss](/tabs/matcap-gloss) | A grayscale mask baked from a MatCap highlight | Gloss and highlights |
-| [Mask Combiner](/tabs/combiner) (Expert tools) | Several masks combined into one R/G/B/A texture | Fewer files |
+| [Mask Combiner](/tabs/combiner) | Several masks combined into one R/G/B/A texture | Fewer files |
 
 ## Where a shader reads masks
 

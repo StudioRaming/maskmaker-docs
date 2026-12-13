@@ -29,7 +29,7 @@ sidebar_position: 4
 | `_SmoothnessMap` | `Smoothness ▸ Map` | 부위별 매끄러움(광택) | [맷캡 광택](/tabs/matcap-gloss) |
 | `_SpecularMap` | `Specular ▸ Specular Map` | 스페큘러 하이라이트가 나타나는 부위 | [맷캡 광택](/tabs/matcap-gloss) |
 | `_MatCapAdditiveMaskMap` | `MatCap Additive ▸ Mask Map` | 맷캡 광택이 더해지는 부위 | [맷캡 광택](/tabs/matcap-gloss) |
-| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | 오목한 부분을 어둡게 만드는 정도 (AO) | [칠하기](/tabs/paint) 또는 [이미지](/tabs/image)로 만든 흑백 마스크를 꽂습니다. AO 전용 방법은 없습니다 |
+| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | 오목한 부분을 어둡게 만드는 정도 (AO) | [AO 맵](/tabs/ao-map) 으로 구운 마스크 또는 [자유 마스크](/tabs/paint) 로 만든 흑백 마스크를 꽂습니다 |
 | `_OutlineWidthTex` | `Outline ▸ Mask Map` | 아웃라인 두께를 부위별로 조절 | [칠하기](/tabs/paint) |
 | `_SkinMaskMap` | `Skin ▸ Mask Map` | 피부 전용 셰이딩을 적용할 부위 | [칠하기](/tabs/paint) |
 
@@ -37,7 +37,7 @@ sidebar_position: 4
 
 ## 꽂는 순서
 
-1. 마스크를 **저장·적용 → 마스크 출력**으로 출력합니다.
+1. **저장하기** 로 마스크 PNG를 굽고, 하단 바에서 **마스크로 넣기** 와 **슬롯:** 을 고른 뒤 **머티리얼 적용** 을 누릅니다.
 2. 텍스처 선택 → Inspector에서 **sRGB (Color Texture) 끄기** → **Apply**.
 3. 머티리얼 인스펙터에서 위 표의 슬롯에 드래그합니다.
 4. 슬롯의 **채널 벡터**를 마스크 데이터가 실제로 든 채널로 맞춥니다. 컴바이너로 묶은 게 아니라면 보통 R `(1,0,0,0)` 입니다.

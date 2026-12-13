@@ -6,49 +6,42 @@ sidebar_position: 5
 
 # MatCap Gloss
 
-**After reading this page, you will know** how to bake matcap highlights into a grayscale mask.
+**Read this page** to bake specular gloss masks from the 5 built-in studio presets or your own MatCap texture using 3D Scene view handles.
 
-**What it makes:** A grayscale mask with the baked matcap highlight (for a gloss or effect mask input on a shader)
+**Output:** Grayscale or binary MatCap highlight mask for shader gloss and MatCap mask slots.
 
-<!-- SCREENSHOT: MatCap Gloss method with matcap selection and adjustment items -->
+![MatCap Gloss tab showing Angel Ring preset and 3D sphere handles in Scene view](/img/screenshots/mm-211-02-matcap.png)
 
 ## Steps
 
-1. Pick the hair (or target) model and click **Use current selection**.
-2. In the right panel, pick a mask or open an empty slot, and choose **MatCap Gloss** as the method.
-3. Set the gloss shape in the **Gloss Shape**, **Virtual Sphere**, and **Mask Convert** cards. Advanced items are folded away.
-4. Check the result with **Applied result**.
-5. Save from **Save and apply → Mask Output**.
+1. Select a hair or outfit mesh in the Hierarchy and press `Load` (confirm `Edit mode ON` is active).
+2. Open the top tab on the left rail: `MatCap Gloss`.
+3. Pick one of the **Studio Gloss Presets** (`Soft`, `Angel Ring`, `Sharp`, `Top Glow`, `Rim Gloss`) or assign your own image to `MatCap Texture`.
+4. In `Handles` mode, drag the **sphere and rotation handles** in the Scene view and adjust `Roundness`, `Intensity`, `Contrast`, and `Normal→Sphere`.
+5. Choose `Grayscale` or `Binary` next to `Mask:`, then click `Save` and `Apply to Mat`.
 
-You can **save** or **delete** a setting in the preset row.
+## Key settings
 
-## Gloss direction
+| Setting | Description |
+|---|---|
+| Studio Gloss Presets | Five built-in presets: `Soft`, `Angel Ring`, `Sharp`, `Top Glow`, `Rim Gloss` |
+| `Recently Used` | Re-assigns recently selected MatCap textures in one click |
+| `Roundness` | Lower spreads highlights wider; higher tightens into a round sphere |
+| `Normal→Sphere` | `0` uses real mesh normals; `1` bakes against virtual-sphere normals |
+| `Advanced` / `Post-Process` | Fine-tunes sphere radius/center, gloss rotation, blur, and levels |
 
-When you bake, Mask Maker uses the camera view of **the Scene view that was active last**. Set the Scene view to the angle you want, then bake.
+## Refining with islands & brush
 
-## Painting to refine
+Switch mode keys (`1-5`) to `Island+` / `Island-` to restrict coverage to specific strands, or `Brush+` / `Brush-` to paint/erase directly in the Scene view or **2D Studio Canvas**. -> [Free Mask & Brush](/tabs/paint)
 
-Painting over a MatCap Gloss result with [Paint](/tabs/paint) keeps only the painted part as a correction. You can paint the gloss by hand over the computed result. Use this to erase the gloss from a single strand of bangs, or to fill a spot the calculation missed.
+## Combining options & output
 
-## Combining with other methods
-
-If you add MatCap Gloss to a mask that already has content, the default is **Limit area**. With [Bridge](/tabs/bridge-mask), the gloss can stay only inside the strands you picked.
-
-→ [Layers and mask output](/concepts/layer-stack)
+Non-destructive post-process controls and island/brush edits apply cleanly during baking. -> [Workspace & Mask Output](/concepts/layer-stack)
 
 ## Saving
 
-The output file is grayscale and is imported with sRGB off.
+Output PNGs are grayscale with `sRGB` turned off automatically. -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)
 
-→ [sRGB and import settings](/concepts/srgb-and-import-settings)
+## Where to plug it
 
-## Where to plug it in
-
-| Shader | Slot |
-|---|---|
-| lilToon | `MatCap ▸ Mask` · `Reflection ▸ Smoothness Map` |
-| Poiyomi | `Matcap ▸ Matcap 1 ▸ Mask` · `Rim Lighting ▸ Rim ▸ Mask & Bias` |
-| MingToon | `Specular ▸ Toon Specular Mask` · `Rim ▸ Fresnel Rim Mask` |
-| NiloToon | `MatCap Additive ▸ Mask Map` |
-
-For the full table, see → [Shader connections](/shaders/liltoon)
+After `Save`, keep `As a mask` selected and wire into your shader's MatCap mask slot with `Apply to Mat` (see [lilToon](/shaders/liltoon) and sibling shader guides).

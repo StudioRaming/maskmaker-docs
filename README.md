@@ -2,7 +2,7 @@
 
 [Mask Maker](https://raming.booth.pm/) — StudioRaming의 Unity 에디터 툴 — 공식 문서 사이트.
 
-- **문서 버전**: Mask Maker 0.1.1
+- **문서 버전**: Mask Maker 2.1.1
 - **프레임워크**: [Docusaurus](https://docusaurus.io/) 3.10.2
 - **언어**: 한국어(기본) · English · 日本語
 - **공개 주소(예정)**: https://studioraming.github.io/maskmaker-docs/

@@ -18,17 +18,14 @@ Mask Maker의 Editor 스크립트는 StudioRaming이 직접 작성했습니다. 
 | 런타임 의존성 | 없음 (Editor 전용) |
 | 필수 선행 패키지 | 없음 |
 
-
-
 ### Oklab 색 공간 (MIT)
 
 Mask Maker는 색 보간에 Björn Ottosson의 Oklab 공식을 옮겨 쓴 코드를 사용합니다. 원본은 <https://bottosson.github.io/posts/oklab/> 에 있으며, MIT 라이선스 전문은 Oklab-LICENSE.txt에 있습니다.
 
-## 내장 스텐실 이미지
+## 내장 스튜디오 프리셋 및 스크린샷 모델 표기
 
-
-
-2.0 패키지의 `Editor/Stencils` 폴더에 내장 스텐실 이미지 8종이 들어 있습니다. 이 이미지는 StudioRaming이 직접 제작한 원본 에셋입니다. 외부에서 가져온 이미지가 아니며, 서드파티 라이선스는 적용되지 않습니다.
+- **MatCap 광택 스튜디오 프리셋**: 2.1.1에 포함된 5종 프리셋(`소프트` · `엔젤링` · `샤프밴드` · `탑글로우` · `림광택`)은 StudioRaming이 직접 제작한 에셋입니다.
+- **문서 스크린샷 아바타 표기**: `Avatar : Chocolate rice` (MAYO)
 
 ## 언급되는 셰이더에 대하여
 

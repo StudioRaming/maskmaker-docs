@@ -38,8 +38,8 @@ Adjustment values are remembered **globally for the editor**. A different projec
 
 | Item | What it remembers |
 |---|---|
-| Paint **Occlude** option | The last value set in the paint panel (on by default) |
-| Bridge **Auto-assign after bake** | Off by default |
+| `Auto` / `2D Studio Canvas` help | Last toggle and foldout states |
+| UI language (`KO / EN / JA`) | Selected StudioRaming editor language |
 | Bridge preset list | The bridge presets you saved (separate for random and manual mode) |
 | Help display | Whether the window shows its help |
 
@@ -60,18 +60,15 @@ For the schema and examples, see â†’ [Combiner: shader profile](/tabs/combiner#ì
 
 ## Presets
 
-The **preset row** appears on the MatCap Gloss, Gradient, and Bridge tabs. In the row's dropdown, pick a preset to **save** over it or **delete** it. If you pick `-` and save, a preset with an automatic name is created.
-
-- Bridge keeps a separate list for **random strands** and for **Manual pick**.
-- A preset name alone does not identify a preset. The same name in a different mode is a different preset.
+Click `Presets` at the bottom of the left rail to open save/load presets for the active tab. [MatCap Gloss](/tabs/matcap-gloss) also includes 5 built-in studio presets.
 
 ## Overwrite check
 
 When an output file with the same name already exists, Mask Maker asks **Overwrite / New name / Cancel**. Nothing is overwritten by accident.
 
-## Recent work
+## Locating saved PNGs
 
-Under **Recent work** in the header, you can find the files saved in this session. You can find them in the Project window or open their folder.
+Right after `Save`, a thumbnail and quick reveal controls appear above the apply bar so you can ping or inspect the baked PNG in the Project window.
 
 ## Auto-saved canvases from 1.x
 

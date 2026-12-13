@@ -29,7 +29,7 @@ sidebar_position: 4
 | `_SmoothnessMap` | `Smoothness ▸ Map` | 部位ごとの滑らかさ（光沢） | [マットキャップ光沢](/tabs/matcap-gloss) |
 | `_SpecularMap` | `Specular ▸ Specular Map` | スペキュラーのハイライトが出る部位 | [マットキャップ光沢](/tabs/matcap-gloss) |
 | `_MatCapAdditiveMaskMap` | `MatCap Additive ▸ Mask Map` | マットキャップの光沢を足す部位 | [マットキャップ光沢](/tabs/matcap-gloss) |
-| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | くぼんだ部分を暗くする度合い（AO） | [描く](/tabs/paint) または [画像](/tabs/image) で作ったグレースケールのマスクを差し込みます。AO 専用の方法はありません |
+| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | くぼんだ部分を暗くする度合い（AO） | [AOマップ](/tabs/ao-map) でベイクしたマスクまたは [フリーマスク](/tabs/paint) で作った白黒マスクを設定します |
 | `_OutlineWidthTex` | `Outline ▸ Mask Map` | 部位ごとのアウトラインの太さ | [描く](/tabs/paint) |
 | `_SkinMaskMap` | `Skin ▸ Mask Map` | 肌専用のシェーディングを掛ける部位 | [描く](/tabs/paint) |
 
@@ -37,7 +37,7 @@ sidebar_position: 4
 
 ## 差し込む手順
 
-1. **保存・適用 → マスク出力** でマスクを出力します。
+1. `保存` で PNG を書き出し、下部の `マスクとして入れる`・`スロット:` を選んで `マテリアル適用` を押します。
 2. テクスチャを選び、Inspector で **sRGB (Color Texture)** をオフにして **Apply** を押します。
 3. マテリアルの Inspector で、上の表の対応するスロットにドラッグします。
 4. スロットの **チャンネルベクトル** を、実際にマスクのデータが入っているチャンネルに合わせます。コンバイナーでまとめていなければ、通常は R `(1,0,0,0)` です。

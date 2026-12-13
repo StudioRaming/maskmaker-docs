@@ -1,73 +1,63 @@
 ---
 id: first-mask
-title: Make your first mask
+title: Creating your first mask
 sidebar_position: 2
 ---
 
-# Make your first mask
+# Creating your first mask
 
-**After reading this page, you will know** the full flow from choosing a model, making a mask, and outputting it to plugging it into a shader.
+**Read this page** to follow the full 2.1.1 workflow from `Load` and editing across the 7 tabs and **2D Studio Canvas** to baking with `Save` and connecting a slot with `Apply to Mat`.
 
-## Four steps
+## Three steps
 
-1. In the Hierarchy, select the model and press **Use current selection**.
-2. In the right panel, choose the material and the mask to edit. You can search by name or shader property.
-3. Press **Paint** and paint on the model in Scene view. You can also use **Image · Gradient · Bridge · MatCap Gloss**.
-4. Check the result with **Applied result**, then output the mask from **Save and apply**.
+1. Select a hair or outfit object in the Hierarchy and click `Load` in the top bar (with `Auto` checked, `Edit mode ON` starts automatically).
+2. Pick a creation tab on the left rail (**MatCap Gloss**, **Gradient**, **Bridge Mask**, **Free Mask**, or **AO Map**) and refine your mask in the Scene view or the docked **2D Studio Canvas**.
+3. Check **Texture Size / Padding** at the bottom, click `Save`, then choose `As a mask` or `As the texture`, pick the target `Slot:`, and press `Apply to Mat`.
 
-White is 1 and black is 0. The effect of each value depends on the shader feature it is connected to.
+White (`1`) applies the shader effect; black (`0`) hides it.
 
-<!-- SCREENSHOT: Painting in Scene view with the open mask list on the right -->
+![Bottom Save and Apply bar showing As a mask, Slot dropdown, Apply to Mat, and Before/After](/img/screenshots/mm-211-05-apply-slots.png)
 
 ## Window layout
 
-| Area | Contents |
+| Area | Role |
 |---|---|
-| Wide window | Canvas and tools on the left; material selection, layer list and open masks on the right |
-| Narrow window | Material selection, open masks and the canvas, stacked from top to bottom |
-| Open masks | Switch the mask you are working on, and expand a material group to open another mask |
-| Show empty slots | On by default, so disabled effects and empty masks are easy to find |
-| Guided | Focuses on the selected mask's effect settings and Scene view work |
-| Expert | Detailed control over layers, mesh, output and tools |
-| Recent | Find saved files in the Project window or open their folders |
+| Top bar | `Load` (target mesh), `Edit mode ON/OFF`, `Auto` (auto-enters Edit mode on load/tab switch) |
+| Left rail (top) | `MatCap Gloss`, `Gradient`, `Bridge Mask`, `Free Mask`, `AO Map`, `Slot Split`, `Combiner` |
+| Left rail (bottom) | `UV Canvas` (toggle right pane), `Presets`, `Guide` |
+| Center column | Active tab controls, collapsible post-processing, `Save` / `Save As...` |
+| 2D Studio Canvas | Auto-splits on the right when width >= `720px`. `Result`, `Mask`, `Selection`, `Wire`, `UV0-UV3`, `Scene link` |
+| Scene floating bar | Mode buttons (`1-5`), `Before(B)`, `Display: Actual/Contrast(V)`, `Fit`, `Bake` |
 
-Switching modes keeps your work.
+## Using the 2D Studio Canvas
 
-## Change the view
+- **4 view modes**: Switch among `Result` (mask previewed over texture), `Mask`, `Selection` (gold island outlines), and `Wire`.
+- **Islands & 2D brush**: Click islands or press `All`, `None`, or `Inv` to sync selections with the Scene view (`Scene link`). Switch on `Brush+` or `Brush-` to paint directly inside the 2D canvas.
 
-Choose one of **Mask only · Applied result · Original**.
+## Save & Apply to Mat (Slot filtering)
 
-- **Mask only** and **Applied result** start Scene editing.
-- **Original** ends Scene editing. Mask work is kept while you are in Original view.
-- When you explicitly open a mask from **Applied result**, a related effect that was off is turned on and the applied result is shown. Looking at or searching the list alone does not change any effect.
-- The preview of a mask with nothing painted yet is black (black is 0), with one line: "Nothing painted yet."
+1. `Save` writes a PNG near your source textures with `sRGB` automatically disabled for grayscale masks.
+2. Once saved, the apply strip appears at the bottom:
+   - `As a mask`: Assigns a grayscale intensity mask. In 2.1.1, spherical MatCap textures (`_MatcapMap*`) and tangent-space Normal/Bump maps (`_BumpMap`, `_NormalMap*`) are excluded so only valid **mask and sensitivity slots** appear.
+   - `As the texture`: Assigns a color/alpha texture directly to a texture layer slot.
+3. **Surface Stack priority**: `_StackTexture01..NN` slots sort first in numeric order in both the apply list and `Slot:` dropdown.
+4. Click `Apply to Mat` to wire the mask into the material (and auto-enable its parent feature toggle if needed).
+5. Use `Before/After` to compare results or `Ctrl+Z` to undo. Changing RGBA channels in the Inspector follows -> [Channels & Packing](/concepts/channels-and-packing#channel-change).
 
-## Edit several masks
+Shader guides -> [lilToon](/shaders/liltoon) · [Poiyomi](/shaders/poiyomi) · [MingToon](/shaders/mingtoon) · [NiloToon](/shaders/nilotoon)
 
-You can move between the masks on one material and paint on each. If you paint a shadow mask, edit an outline mask and come back, each mask keeps its drawing and layers. Packed masks that use the R/G/B/A channels keep separate work for each channel. If you change the channel in the Inspector, your painted work moves to the new channel with it. If the new channel already has work, Mask Maker asks **Move** / **Just follow**. Nothing is deleted. → [Channels and packing](/concepts/channels-and-packing#channel-change)
+## Which tab should I pick?
 
-## Output and plug into a shader
-
-1. Open **Save and apply → Mask Output**.
-2. Set the output size and the **Outline (px)** value.
-3. Save. A grayscale mask is imported with sRGB turned off. If the material uses lilToon, Poiyomi, MingToon, or NiloToon, it is connected to the selected material property. Other shaders get a PNG that you plug in yourself.
-
-The default file name separates the material, the mask property and the selected channel. Check the save path before overwriting a file. An editable layer document is saved next to the output.
-
-For shader slot names and inspector paths, see → [lilToon](/shaders/liltoon) · [Poiyomi](/shaders/poiyomi) · [MingToon](/shaders/mingtoon) · [NiloToon](/shaders/nilotoon)
-
-## Which method should you start with?
-
-| What you want | Method |
+| Goal | Tab |
 |---|---|
-| Draw the area yourself | [Paint](/tabs/paint) |
-| Use a picture you already have as a mask | [Image](/tabs/image) |
-| An effect that gets weaker or stronger with position | [Gradient](/tabs/gradient) |
-| An effect on only a few strands of hair | [Bridge](/tabs/bridge-mask) |
-| The position of gloss and highlights | [MatCap Gloss](/tabs/matcap-gloss) |
-| Combine several methods into one mask | [Layers and mask output](/concepts/layer-stack) |
-| Pack several masks into one texture | [Mask Combiner](/tabs/combiner) (Expert tools) |
+| Hair angel-ring or rim gloss mask | [MatCap Gloss](/tabs/matcap-gloss) |
+| Top-to-bottom hair or cloth fade | [Gradient](/tabs/gradient) |
+| Highlight streaks on hair strands | [Bridge Mask](/tabs/bridge-mask) |
+| Freehand 2D/3D painting or strand isolation | [Free Mask](/tabs/paint) |
+| Mesh crevice / cavity occlusion shading | [AO Map](/tabs/ao-map) |
+| Move strands onto another material slot | [Slot Split](/tabs/slot-split) |
+| Pack masks into one RGBA texture | [Combiner](/tabs/combiner) |
 
 ## Next
 
-→ [What is a mask texture](/concepts/what-is-a-mask) · [sRGB and import settings](/concepts/srgb-and-import-settings)
+-> [What is a mask](/concepts/what-is-a-mask) · [Workspace & Mask Output](/concepts/layer-stack) · [sRGB & Import Settings](/concepts/srgb-and-import-settings)

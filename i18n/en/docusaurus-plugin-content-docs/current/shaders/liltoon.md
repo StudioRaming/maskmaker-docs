@@ -28,7 +28,7 @@ These are the slots Mask Maker shows as output targets on a lilToon material.
 
 ## Plugging in the mask
 
-1. Output the mask with **Save and apply → Mask Output**.
+1. Click `Save` to bake the PNG, keep `As a mask` active, choose the target in `Slot:`, and press `Apply to Mat`.
 2. Select the texture, turn off **sRGB (Color Texture)** in the Inspector, and click **Apply**.
 3. Drag the texture onto the matching slot in the material Inspector.
 4. lilToon has no channel picker, so the mask data must be in the **R channel**. A grayscale mask has R = G = B, so it fits as it is.

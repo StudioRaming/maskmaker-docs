@@ -6,66 +6,50 @@ sidebar_position: 1
 
 # Hotkeys
 
-**After reading this page, you will know** the keys Mask Maker uses, all on one page.
+**Read this page** for a single-screen reference of Scene view and **2D Studio Canvas** shortcuts in Mask Maker 2.1.1.
 
 ## Common
 
-| Action | Result |
+| Control | Action |
 |---|---|
-| `Ctrl+Z` / `Ctrl+Y` | Undo / redo. One step is one apply, one selection change, or one stroke |
-| `Space` (hold and drag) | Moves the UV canvas |
-| `Tab` | Turns editing on or off (not while typing in a field) |
-| `Esc` | Cancels the drag or stroke in progress |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
+| `1` - `5` | Switch top sub-mode (`Handles / Strand / View · Island+ · Island- · Brush+ · Brush-` depending on tab) |
+| `B` | Toggle `Before(B)` comparison while editing |
+| `V` | Switch Scene preview display (`Actual ↔ Contrast`) |
+| `Esc` | Cancel an active drag or stroke |
 
-## Paint in the Scene view
+## Scene brush (`Brush+` / `Brush-`)
 
-These keys work in the Scene view while a paint tool is on.
-
-| Key | Action |
+| Key | Effect |
 |---|---|
-| `1` / `2` / `3` / `4` | Picks the paint tool: Draw / Erase / Smooth / Fill |
-| `X` | Changes the paint value (white 1 ↔ black 0) |
-| `S` (hold) | Eyedropper. Click in the Scene view to pick a color. Release the key to turn it off |
-| `[` / `]` | Brush size ×0.9 / ÷0.9 |
-| `,` / `.` | Brush strength -0.05 / +0.05 |
-| `F` | Radius adjustment. Hold it and move the mouse to change the size |
-| `Shift+F` | Strength adjustment |
+| `X` | Toggle between `Brush+` and `Brush-` |
+| `[` / `]` | Decrease / increase brush size |
+| `,` / `.` | Decrease / increase brush strength |
+| `F` | Adjust brush size while dragging |
+| `Shift+F` | Adjust brush strength while dragging |
+| `Shift` + drag (Gradient) | Snap Scene gradient angle in 45-degree steps |
 
-## UV canvas
+## 2D Studio Canvas
 
-| Action | Result |
+| Control | Result |
 |---|---|
-| `1` / `2` / `3` / `4` | Selection unit: Vertex / Edge / Face / Island. Ignored while the brush is on |
-| `A` / `Alt+A` | Select all / clear the selection (while the brush is off) |
-| `F` | Fits the canvas to the window |
-| `X` | While the brush is on, switches the brush value between 0 and 1 |
-| Click | Replaces the selection |
-| `Shift` + click | Adds to the selection |
-| `Ctrl` + click or drag | Toggles the selection or removes from it |
+| Click / drag | Toggle a UV island or marquee-select (paints instead when a brush mode is active) |
+| `Shift` + click / drag | Add islands to selection |
+| `Ctrl` + click / drag | Remove or toggle islands from selection |
+| Mouse wheel | Zoom canvas in / out |
+| Middle / Right drag | Pan canvas |
+| `Space` + drag | Pan canvas |
+| `F` | `Fit` entire UV layout into view |
+| `Esc` | Cancel active drag rectangle |
 
-## Bridge (picking strands in the Scene view)
+## Bridge, Free Mask & Slot Split (Scene strand picking)
 
-| Action | Result |
+| Control | Result |
 |---|---|
-| `Ctrl` + click | Adds or removes one strand |
-| `Ctrl` + drag | Toggles the strands you drag over, like a paint brush |
-| `Ctrl+Shift` + drag | Box-selects strands inside the rectangle and adds them |
-| `Ctrl+Shift+Alt` + drag | Box-selects strands inside the rectangle and removes them |
-| `Alt` + drag (without `Ctrl`) | Orbits the Scene view (Unity default) |
+| Click (`Strand` mode / `Edit mode ON`) | Toggle a hair strand (or assign to target slot in Slot Split) |
+| `Ctrl` + click / drag | Pick or toggle multiple strands |
+| `Alt` + drag | Orbit Scene camera (standard Unity) |
 
-Hover over a strand to preview the result in color.
+## Scene clicking while editing
 
-| Highlight | Meaning |
-|---|---|
-| **Cyan** (`#33E5FF`) | Strand not picked yet. `Ctrl` + click adds it |
-| **Red** (`#FF4033`) | Strand already picked. `Ctrl` + click removes it |
-
-Front and back faces, and mirrored strands that share UVs, toggle together. The status line shows how many toggled with it.
-
-## Scene clicks during preview
-
-While a preview is on, a plain left click in the Scene view does not pick another object. `Alt` orbit and `Ctrl` click keep their meaning.
-
-## Stencil
-
-In the stencil tab of the expert tools, hold `T` and drag to move the stencil. Hold `Ctrl` to rotate it, or `Shift` to scale it. Stencils are not one of the 2.0 mask methods.
+While `Edit mode ON` is active, normal Scene left-clicks stay locked on the loaded target mesh. To switch targets, select another object in the Hierarchy and click `Load`, or toggle `Edit mode OFF`.

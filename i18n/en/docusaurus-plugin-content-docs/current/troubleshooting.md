@@ -6,71 +6,66 @@ sidebar_position: 900
 
 # Troubleshooting
 
-**After reading this page, you will know** how to go through the most common symptoms in order and narrow down the cause.
+**Read this page** to narrow down the most common symptoms step by step.
 
-## The mask is plugged in but the effect does not show
+## I assigned the mask, but nothing changed
 
-Check these in order. Most of the time it is step 1.
+Check these items in order (step 1 resolves most cases):
 
-1. Check that **sRGB (Color Texture)** is off. If it is on, gamma correction changes the values.
-   → [sRGB and import settings](/concepts/srgb-and-import-settings)
-2. If the slot has a **channel picker** (R/G/B/A), check that it matches the channel that really holds the mask data.
-3. Check that the **parent toggle** that turns this property on is on (lilToon's Rendering Mode, MingToon's `~ Enabled` toggle, NiloToon's stacking layer enable, and so on).
-4. Check that **UV** uses the same map as the base texture.
+1. Verify **sRGB (Color Texture)** is unchecked on the texture importer. Gamma conversion breaks mask thresholds.
+   -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)
+2. If the shader slot has a **channel selector** (R/G/B/A), make sure it matches the channel containing your mask data.
+3. Ensure the parent feature toggle is turned on (`Rendering Mode` / feature toggles in lilToon, `~ Enabled` in MingToon, stack layer toggle in NiloToon).
+4. Verify the material reads the same UV channel (`UV0-UV3`) used during baking.
 
-## The effect is reversed
+## The effect appears inverted
 
-The shader's **Invert** option is on, or the mask was made with black and white swapped.
+Either the shader slot's **Invert** toggle is turned on, or black and white were swapped when creating the mask.
 
-Flipping only one of the two is enough. Turn off the shader's Invert option before you output the mask again. Only shader slots that have an Invert option can use it.
+Toggle **Invert** off on the shader first before re-baking the mask.
 
-## The model looks white after loading
+## The avatar turns white or flat during preview
 
-This is the preview shown when there are no layers or when **Mask only** is on. The original material is unchanged. Turn off **Edit** to see the original look. Switching to **Original** shows the same thing.
+In `Edit mode ON`, `Display: Contrast (V)` or a solid white preview overlay highlights coverage cleanly while leaving your real material untouched. Toggle `Edit mode OFF` or press `Before(B)` to inspect the original look.
 
-## The mask edge looks like stairs
+## Mask edges look jagged or blocky
 
-1. Raise the **Outline (px)** value in the output settings. It spreads the mask past the UV edge so the seam does not show.
-2. If that is not enough, raise the **Texture Size** (for example, 512 to 1024).
-3. If that is not enough, suspect the **UV seam** position. If the mask edge sits on a seam, no resolution will make it clean.
+1. Increase **Padding** at the bottom of the window to dilate UV borders outward across seams.
+2. Increase **Texture Size** (for example `512` → `1024` or `2048`).
+3. Check whether the mask boundary sits directly on a **UV seam**.
 
-Compression can also cause this, especially in a [packed texture](/concepts/channels-and-packing), where channels bleed into each other.
-→ [sRGB and import settings](/concepts/srgb-and-import-settings)
+Texture compression can also bleed across channels, especially in [packed RGBA textures](/concepts/channels-and-packing). -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)
 
-## The buttons are grayed out
+## A button is disabled or a slot is missing
 
-Hover over a button to see what turns it on.
+- If `Save` is grayed out, confirm you selected a mesh in the Hierarchy and pressed `Load`.
+- Looking for a spherical MatCap texture or normal map slot? Switch from `As a mask` to `As the texture` in the apply bar (`As a mask` filters to mask and sensitivity slots only).
+- Hover any button to see its tooltip condition.
 
-## I cannot find the file I saved
+## Scene clicks won't select another object
 
-Click **Recent work** in the header. You can find it in the Project window or open its folder.
+While `Edit mode ON` is active, normal Scene left-clicks stay locked on the loaded mesh. Select another object in the Hierarchy and click `Load`, or toggle `Edit mode OFF`. `Alt` + drag Scene orbiting still works normally.
 
-## Other objects cannot be picked during a preview
+-> [Hotkeys](/reference/hotkeys)
 
-While a preview is on, a plain left click in the Scene view does not leave the target. To pick another object, select it in the Hierarchy. `Alt` + drag to orbit the Scene view still works.
+## My edits are missing after an unexpected shutdown
 
-→ [Hotkeys](/reference/hotkeys)
+When Unity recovers after a crash, a **recovery banner** lets you restore or discard cached state.
 
-## Work is missing after an abnormal exit
+-> [Workspace & Mask Output](/concepts/layer-stack)
 
-When the editor exits abnormally, a **recovery banner** appears at the top of the window. **Restore** brings the work back, and **Discard** deletes it.
+## The brush won't paint on the mesh or 2D Studio Canvas
 
-If the recovery file could not be written (a disk space or permission problem), the work may exist only in memory. Before you force-quit Unity, choose **Open work** and save first. If you choose **Quit without saving**, work that existed only in memory is lost.
+Make sure `Brush+` or `Brush-` is active in the mode bar. When `Strand` or `Handles` is active instead, clicking inside the **2D Studio Canvas** selects UV islands.
 
-→ [Layers and mask output](/concepts/layer-stack)
+-> [Free Mask & Paint Brush](/tabs/paint)
 
-## Painting goes through to the back
+## My shader is missing from Combiner auto-optimization
 
-If the **Occlude** option in the paint panel is off, painting goes through hidden faces (X-Ray). Turn **Occlude** on to skip the faces the camera cannot see.
+Built-in profiles cover NiloToon, Poiyomi, and lilToon. Add custom shaders through a **JSON shader profile**.
 
-→ [Paint options](/tabs/paint)
-
-## My shader is not in the Combiner list
-
-There are three built-in profiles: NiloToon, Poiyomi, and lilToon. For any other shader, add a **shader profile JSON** yourself.
-
-→ [Combiner: shader profile](/tabs/combiner#셰이더-프로파일)
+-> [Combiner: Shader Profiles](/tabs/combiner#셰이더-프로파일)
 
 ## Still stuck?
 
-Write to studioraming@gmail.com. Include the Unity version, the render pipeline, the shader name, and what you did, so we can help faster.
+Email **studioraming@gmail.com** with your Unity version, render pipeline, shader name, tab used, and symptom details.

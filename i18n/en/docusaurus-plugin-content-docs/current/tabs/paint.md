@@ -1,73 +1,48 @@
 ---
 id: paint
-title: Paint
+title: Free Mask & Paint Brush
 sidebar_position: 1
 ---
 
-# Paint
+# Free Mask & Paint Brush
 
-**After reading this page, you will know** how to paint a mask directly on the model in the Scene view, and how pen pressure and UV selection work.
+**Read this page** to isolate strands or paint directly in the Scene view and **2D Studio Canvas** with `Brush+` and `Brush-`.
 
-**What it makes:** A grayscale mask. Painting over a generated result keeps only the painted part as a correction.
+**Output:** Custom isolated and hand-painted mask.
 
-<!-- SCREENSHOT: Scene view with painting in progress and the floating tool panel -->
+![Free Mask tab painting directly across UV islands inside the 2D Studio Canvas](/img/screenshots/mm-211-04-brush-uv.png)
 
 ## Steps
 
-1. Pick the model in the Hierarchy and click **Use current selection**.
-2. In the right panel, pick the material and the mask. If you pick an empty slot, choose a resolution to make a new mask.
-3. Click **Paint**, then paint in the Scene view.
-4. Check the result with **Applied result**.
-5. Save from **Save and apply → Mask Output**.
+1. Select a mesh in the Hierarchy and press `Load` (`Edit mode ON`).
+2. Open the fourth tab on the left rail: `Free Mask`.
+3. Click strands in the Scene view under `Strand` (`1`), or switch to `Brush+` (`2`) / `Brush-` (`3`) to paint on the 3D mesh or inside the **2D Studio Canvas**.
+4. Optionally turn on `Gradient`, `Edge Fade`, or `Post-Process`.
+5. Click `Save` and bind to a slot with `Apply to Mat`.
 
-You can paint without selecting an area. Painting covers the whole UV, so a "no selection" warning does not block it.
+Note: If no strands are selected and no brush strokes are painted, saving writes an empty (all-black) mask.
 
-## Paint options
+## Brush options & 2D Studio Canvas
 
-Turn on the **Occlude** option in the paint panel, and areas hidden from the camera are not painted. Turn it off, and painting goes through to the hidden faces (X-Ray).
+- Enabling `Brush+` or `Brush-` reveals `Size`, `Strength`, `Softness`, `X mirror`, `Pen pressure`, `Fill island`, and `Clear` controls.
+- **Unified 2D / 3D brush**: Strokes in the Scene view and strokes inside the docked **2D Studio Canvas** share settings and the same `Ctrl+Z` Undo stack.
+- `Fill island`: Mark UV islands first in the canvas `Selection` mode, then press `Fill island` to flood-fill or erase them cleanly.
 
-## Keys
+## Shortcuts
 
-The keys for paint tools, brush size, strength, and the selection mode are listed on [Hotkeys](/reference/hotkeys). In the Scene view, `1` to `4` pick a paint tool. On the UV canvas, `1` to `4` pick the selection unit.
-
-The tool and apply buttons for UV view are in small floating panels at the top and sides. Drag sliders, and double-click number fields before you type. The key hints and `Space` / `Esc` behavior stay in place in a narrow window.
+Shortcuts for brush size (`[`, `]`), Add/Remove toggle (`X`), mode keys (`1-5`), and `Before/After` (`B`) are listed under -> [Hotkeys](/reference/hotkeys).
 
 ## Pen pressure {#펜-필압}
 
-Pressure applies to two items separately.
+Enabling `Pen pressure` maps tablet stylus pressure to brush stroke response.
 
-| Item | Range | Default |
-|---|---|---|
-| **Pressure size** | 0% to 100% | 0% |
-| **Pressure opacity** | 0% to 100% | 100% |
+- Off uses fixed slider values matching mouse input.
+- On scales stroke pressure dynamically from your tablet pen.
 
-- `0%` turns off the pressure effect for that item.
-- `100%` follows the pen pressure exactly.
-- You can turn on size only, opacity only, or both.
-- The mouse is treated as neutral pressure.
+## Brush touch-ups on other tabs {#칠하기-보정}
 
-Pen pressure is used when the value reaches Unity. The Windows tablet driver must send pressure.
-
-## Unsupported materials
-
-For an unsupported material, Mask Maker only offers PNG output. The tool does not put the texture into the material for you. Save the PNG, then put it into the texture slot of the target material yourself.
-
-## Stencils and decals
-
-Stencil texturing and decals are not among the 2.0 mask methods. Their existing data is kept.
-
-## Paint correction {#칠하기-보정}
-
-Painting over a generated result keeps only the painted part as a correction. The unpainted part follows changes you make to the settings of [Gradient](/tabs/gradient), [Bridge](/tabs/bridge-mask), or [MatCap Gloss](/tabs/matcap-gloss).
-
-Clicking **Paint** again returns you to the same correction work. The generator and the input image file are kept.
-
-→ [Layers and mask output](/concepts/layer-stack)
+In [MatCap Gloss](/tabs/matcap-gloss), [Gradient](/tabs/gradient), [Bridge Mask](/tabs/bridge-mask), and [AO Map](/tabs/ao-map), switching the top bar to `Brush+` or `Brush-` paints adjustments directly on top of the generated mask without overwriting the tab's generator settings. -> [Workspace & Mask Output](/concepts/layer-stack)
 
 ## Saving
 
-| Item | Format |
-|---|---|
-| Mask output | Grayscale, sRGB off |
-
-→ [sRGB and import settings](/concepts/srgb-and-import-settings)
+Grayscale PNG outputs disable `sRGB` automatically. -> [sRGB & Import Settings](/concepts/srgb-and-import-settings)

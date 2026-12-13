@@ -11,7 +11,7 @@ sidebar_position: 4
 
 The **Split** / **Merge** toggle at the top switches between two directions. **Split** exports strands to another slot, and **Merge** combines multiple slots back into one submesh.
 
-<!-- SCREENSHOT: Slot Split tab — mesh cards and slot list, scene view legend -->
+![Slot Split tab showing submesh slot assignments and Scene view](/img/screenshots/mm-211-06-slotsplit.png)
 
 ## When masks won't work
 
@@ -19,7 +19,7 @@ Masks control **effect strength within one material.** But "this part only with 
 
 ## Procedure
 
-1. Select object → **Load** — instantly colored by current slot layout (see legend top left)
+1. Select object → `Load` — instantly colored by current slot layout (see legend top left)
 2. Specify **target slot** by clicking a row in the scene legend or mesh card
 3. In scene view, `Ctrl` + click strands to move — selected strands show in target slot color
 4. If you moved wrong, **Reset Moves** or **Reset Structure** to undo
@@ -95,7 +95,7 @@ With **Duplicate materials for new slots** on, each new slot gets its own materi
 ### Procedure
 
 1. At the top, pick **Merge**
-2. Select object → **Load**
+2. Select object → `Load`
 3. Pick **2 or more** slots to merge — slot card checkboxes (base map thumbnails visible) or `Ctrl` + click in scene view
 4. Choose **Keep Material**. The merged submesh will use this material; the rest **leave only the renderer** (material assets are not deleted). Default is the first-picked slot
 5. **Merge** — the confirm dialog shows a summary (`slots N→M, T triangles`)

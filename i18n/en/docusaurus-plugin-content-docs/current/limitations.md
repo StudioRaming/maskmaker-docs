@@ -6,54 +6,48 @@ sidebar_position: 910
 
 # Known limitations
 
-**After reading this page, you will know** what Mask Maker does not do and which limits are part of the design. The items here are intended behavior, not bugs.
+**Read this page** to review intentional boundaries and design scope for Mask Maker 2.1.1.
 
 ## Environment
 
-| Item | Range |
+| Item | Scope |
 |---|---|
-| Unity | 2019.4 to Unity 6 (6000.0, 6000.3 LTS) |
-| Render pipeline | Built-in RP · URP |
-| When it runs | Editor only. There is no runtime API |
-| Platform | The environment where the editor runs (developed and verified on Windows) |
+| Unity | 2019.4 ~ Unity 6 (6000.0, 6000.3 LTS) |
+| Render Pipeline | Built-in RP · URP |
+| Execution | Editor only (no runtime API) |
+| Platform | Unity Editor (developed and tested on Windows) |
 
+## During Play mode
 
-## During Play
-
-- **During Play, loading, editing, and adding layers are turned off.** Changes made during Play are not kept.
-- You can continue working after Play ends.
+- **`Load`, editing, and apply actions pause during Play mode** so transient Play state is never baked over project assets.
+- Exiting Play mode resumes editing normally.
 
 ## Memory recovery
 
-- If a recovery file cannot be written, the emergency copy exists only in memory. It is lost when the Unity process ends or is force-quit.
-- If you choose **Quit without saving**, work that existed only in memory is lost.
+- If writing recovery files to disk fails, emergency snapshots stay in memory only and are lost when the Unity process exits.
 
-## Shaders
+## Shaders & slot picker
 
-- Automatic connection goes by **the property names of the target shader**. On a shader whose names do not match, you must plug the mask in yourself.
+- One-click `Apply to Mat` supports **MingToon, NiloToon, lilToon, and Poiyomi**. Other shaders accept the baked PNG via manual Inspector assignment.
+- `As a mask` mode hides spherical MatCap lookup maps (`_MatcapMap*`) and tangent-space normal/bump maps (`_BumpMap`, `_NormalMap*`). Switch to `As the texture` to bind texture layers directly.
 
-## Expert tools (Combiner, slot split)
+## Mesh & packing tools (`Slot Split`, `Combiner`)
 
-- When a material count goes over **50**, automatic rescanning turns off when the selection changes. Then you must press **Rescan** yourself.
-- Textures that look already packed, and textures that a material reads through its **A channel**, are **excluded automatically**. Each exclusion shows its reason.
-- **Original mask files are not deleted.** Check the result, then clean them up yourself.
-- The lilToon slot samples R only, so **only one** mask fits in a pack.
-- Slot split changes **only the submesh assignment**. It does not cut the mesh or split vertices.
-- Slot split overwrites **only the output Mask Maker made**. It does not overwrite external files, files without an ownership mark, or files whose source is different.
+- When a selection references **more than 50 materials**, automatic rescanning pauses; click `Scan` manually.
+- Already-packed textures and alpha-channel textures are excluded automatically with reasons listed.
+- **Original mask files are never deleted** by Combiner; clean them up manually once verified.
+- lilToon slots always read the **R channel**, allowing one lilToon slot per pack.
+- `Slot Split` reassigns submesh triangles only without splitting vertices, and only overwrites assets carrying matching Mask Maker ownership and source GUID metadata.
 
-## Painting
+## Brush, AO & Gradient
 
-- Mirror painting makes sense only when **the model is symmetric left to right**. With an asymmetric UV, the other side does not line up.
-- For an unsupported material, export a PNG and plug it in yourself. The tool does not assign the texture automatically.
-
-## Gradient and bridge
-
-- If you set the gradient's **reference bone**, the start and end points follow that bone. If the bone is not found, the gradient is baked at world position.
-- The bridge **Tint (preview)** is for the preview only. The saved mask is always grayscale.
+- `X mirror` painting assumes **symmetric geometry/UVs**; asymmetric models may not mirror cleanly.
+- `AO Map` baking requires **Read/Write Enabled** on target meshes (the inline prompt can turn it on for model assets).
+- If a Gradient reference bone cannot be resolved, baking falls back to world coordinates.
 
 ## Settings
 
-- Adjustment values and settings on each tab are saved in `EditorPrefs` **globally for the editor**. A value changed in another project carries over.
-- User shader profiles are kept in `<Project>/MaskMakerProfiles/`, so they move with the project.
+- Tab values and UI language live in **global `EditorPrefs`** across Unity projects.
+- Custom shader profiles live in `<Project>/MaskMakerProfiles/` and travel with your project.
 
-→ [Settings and presets](/reference/settings-and-presets)
+-> [Settings & Presets](/reference/settings-and-presets)

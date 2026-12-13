@@ -9,7 +9,7 @@ sidebar_position: 5
 
 **Creates:** Channel-packed texture, plus optionally rewritten materials pointing to it
 
-<!-- SCREENSHOT: Combiner tab — auto-optimize scan result and group cards -->
+![Combiner auto-optimization scan results and channel group cards](/img/screenshots/mm-211-07-combiner.png)
 
 ## Three manual features
 

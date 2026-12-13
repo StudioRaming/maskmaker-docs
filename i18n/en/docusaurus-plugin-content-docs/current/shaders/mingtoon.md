@@ -40,7 +40,7 @@ These two slots have a fixed meaning for each channel. Set the channel order you
 | `PBR ▸ Packed Mask` | Metal | AO | Reserved | Smoothness |
 | `Region ▸ Region Mask` | Region 1 | Region 2 | Region 3 | Region 4 |
 
-Make the grayscale mask for the AO channel (G) with [Paint](/tabs/paint) or [Image](/tabs/image), then pack it into the G input in the Combiner.
+Bake the AO grayscale mask with [AO Map](/tabs/ao-map) or paint it with [Free Mask](/tabs/paint), then pack it into the G input in the Combiner.
 
 ## Opening Mask Maker from the MingToon Inspector
 
@@ -50,7 +50,7 @@ Mask Maker uses its own shader profile, so it works without MingPainter. It show
 
 ## Plugging in the mask
 
-1. Output the mask with **Save and apply → Mask Output**.
+1. Click `Save` to bake the PNG, keep `As a mask` active, choose the target in `Slot:`, and press `Apply to Mat`.
 2. Select the texture, turn off **sRGB (Color Texture)** in the Inspector, and click **Apply**.
 3. Drag the texture onto the matching slot in the material Inspector.
 4. Set the **channel picker** of the slot to the channel that really holds the data.

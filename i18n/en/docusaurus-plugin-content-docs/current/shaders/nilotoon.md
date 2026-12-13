@@ -29,7 +29,7 @@ For layers 2 to 10, change only the number in the property name (`_BaseMapStacki
 | `_SmoothnessMap` | `Smoothness ▸ Map` | Smoothness (gloss) by area | [MatCap Gloss](/tabs/matcap-gloss) |
 | `_SpecularMap` | `Specular ▸ Specular Map` | Where specular highlights appear | [MatCap Gloss](/tabs/matcap-gloss) |
 | `_MatCapAdditiveMaskMap` | `MatCap Additive ▸ Mask Map` | Where the matcap gloss is added | [MatCap Gloss](/tabs/matcap-gloss) |
-| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | How much the hollow areas are darkened (AO) | Plug in a grayscale mask made with [Paint](/tabs/paint) or [Image](/tabs/image). There is no AO-specific method |
+| `_OcclusionMap` | `Occlusion ▸ Occlusion Map` | How much the hollow areas are darkened (AO) | Plug in a grayscale mask baked with [AO Map](/tabs/ao-map) or painted with [Free Mask](/tabs/paint) |
 | `_OutlineWidthTex` | `Outline ▸ Mask Map` | Outline width by area | [Paint](/tabs/paint) |
 | `_SkinMaskMap` | `Skin ▸ Mask Map` | Where the skin-only shading applies | [Paint](/tabs/paint) |
 
@@ -37,7 +37,7 @@ For layers 2 to 10, change only the number in the property name (`_BaseMapStacki
 
 ## Plugging in the mask
 
-1. Output the mask with **Save and apply → Mask Output**.
+1. Click `Save` to bake the PNG, keep `As a mask` active, choose the target in `Slot:`, and press `Apply to Mat`.
 2. Select the texture, turn off **sRGB (Color Texture)** in the Inspector, and click **Apply**.
 3. Drag the texture onto the matching slot in the material Inspector.
 4. Set the **channel vector** of the slot to the channel that really holds the mask data. If you did not pack with the Combiner, that is usually R `(1,0,0,0)`.
